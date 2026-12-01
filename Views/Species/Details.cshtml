@@ -1,36 +1,40 @@
 @model AnimalSanctuary.Models.Species
 @{
-    ViewData["Title"] = "Species Details";
+    ViewData["Title"] = L["Species_Details_Title"].Value;
     var counts = (Dictionary<int, int>)ViewBag.AnimalCounts;
     counts.TryGetValue(Model.Id, out int animalCount);
 }
 
-<div class="page-head">
-    <div class="page-icon"><i class="bi bi-tag"></i></div>
-    <div>
-        <h1>@Model.Name</h1>
-        <p class="page-subtitle">Species details</p>
+<div class="container pb-5">
+    <div class="page-head">
+        <div class="page-icon"><i class="bi bi-tag"></i></div>
+        <div>
+            <h1>@Model.LocalizedName</h1>
+            <p class="page-subtitle">@L["Species_Details_Title"]</p>
+        </div>
+        <div class="page-actions">
+            <a asp-action="Index" class="btn btn-ghost"><i class="bi bi-arrow-left me-1"></i> @L["Common_BackToList"]</a>
+        </div>
     </div>
-    <div class="page-actions">
-        <a asp-action="Index" class="btn btn-ghost"><i class="bi bi-arrow-left me-1"></i> Back to List</a>
-    </div>
-</div>
 
-<div class="row">
-    <div class="col-lg-6">
-        <div class="panel">
-            <dl class="row details-dl mb-4">
-                <dt class="col-sm-4">Id</dt>
-                <dd class="col-sm-8">@Model.Id</dd>
-                <dt class="col-sm-4">Species name</dt>
-                <dd class="col-sm-8"><span class="fw-bold">@Model.Name</span></dd>
-                <dt class="col-sm-4">Animals</dt>
-                <dd class="col-sm-8">@animalCount animal(s)</dd>
-            </dl>
-            <a asp-controller="Home" asp-action="Index" asp-route-speciesFilter="@Model.Id" asp-fragment="catalog"
-               class="btn btn-taupe">
-                <i class="bi bi-grid-3x3-gap me-1"></i> Show in Catalog
-            </a>
+    <div class="row">
+        <div class="col-lg-7">
+            <div class="panel">
+                <dl class="row details-dl mb-4">
+                    <dt class="col-sm-4">Id</dt>
+                    <dd class="col-sm-8">@Model.Id</dd>
+                    <dt class="col-sm-4">@L["Species_NameUk"]</dt>
+                    <dd class="col-sm-8"><span class="fw-bold">@Model.NameUk</span></dd>
+                    <dt class="col-sm-4">@L["Species_NameEn"]</dt>
+                    <dd class="col-sm-8"><span class="fw-bold">@Model.NameEn</span></dd>
+                    <dt class="col-sm-4">@L["Species_AnimalsInCatalog"]</dt>
+                    <dd class="col-sm-8">@(string.Format(L["Species_AnimalsCount"].Value, animalCount))</dd>
+                </dl>
+                <a asp-controller="Home" asp-action="Index" asp-route-speciesFilter="@Model.Id" asp-fragment="catalog"
+                   class="btn btn-taupe">
+                    <i class="bi bi-grid-3x3-gap me-1"></i> @L["Species_ShowInCatalog"]
+                </a>
+            </div>
         </div>
     </div>
 </div>

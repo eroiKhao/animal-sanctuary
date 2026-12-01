@@ -21,7 +21,8 @@ using Microsoft.EntityFrameworkCore;
             modelBuilder.Entity<Animal>()
                 .HasOne(a => a.Species)
                 .WithMany()
-                .HasForeignKey(a => a.SpeciesId);
+                .HasForeignKey(a => a.SpeciesId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Favorite>()
                 .HasOne(f => f.User)

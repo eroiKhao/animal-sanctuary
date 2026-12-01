@@ -1,101 +1,133 @@
 @model AnimalSanctuary.Models.Animal
 @{
-    ViewData["Title"] = "Add New Animal";
+    ViewData["Title"] = L["Animals_Create_Title"].Value;
 }
 
-<div class="page-head">
-    <div class="page-icon"><i class="bi bi-plus-circle"></i></div>
-    <div>
-        <h1>Add New Animal</h1>
-        <p class="page-subtitle">Fill in the card of the new shelter resident</p>
+<div class="container pb-5">
+    <div class="page-head">
+        <div class="page-icon"><i class="bi bi-plus-circle"></i></div>
+        <div>
+            <h1>@L["Animals_Create_Title"]</h1>
+            <p class="page-subtitle">@L["Animals_Create_Subtitle"]</p>
+        </div>
+        <div class="page-actions">
+            <a asp-action="Index" class="btn btn-ghost"><i class="bi bi-arrow-left me-1"></i> @L["Common_BackToList"]</a>
+        </div>
     </div>
-    <div class="page-actions">
-        <a asp-action="Index" class="btn btn-ghost"><i class="bi bi-arrow-left me-1"></i> Back to List</a>
-    </div>
-</div>
 
-<div class="row">
-    <div class="col-lg-8">
-        <div class="panel">
-            <form asp-action="Create" enctype="multipart/form-data">
-                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <div class="row">
+        <div class="col-lg-9">
+            <div class="panel">
+                <form asp-action="Create" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="validation-summary-errors mb-3"></div>
 
-                <div class="form-grid">
-                    <div class="mb-3">
-                        <label asp-for="Name" class="form-label"></label>
-                        <input asp-for="Name" class="form-control" />
-                        <span asp-validation-for="Name" class="text-danger"></span>
-                    </div>
+                    <div class="form-grid">
+                        <div class="mb-3">
+                            <label asp-for="NameUk" class="form-label"></label>
+                            <input asp-for="NameUk" class="form-control" />
+                            <span asp-validation-for="NameUk" class="text-danger"></span>
+                        </div>
 
-                    <div class="mb-3">
-                        <label asp-for="SpeciesId" class="form-label"></label>
-                        <select asp-for="SpeciesId" class="form-select" asp-items="ViewBag.SpeciesId">
-                            <option value="">-- Select species --</option>
-                        </select>
-                        <span asp-validation-for="SpeciesId" class="text-danger"></span>
-                    </div>
+                        <div class="mb-3">
+                            <label asp-for="NameEn" class="form-label"></label>
+                            <input asp-for="NameEn" class="form-control" />
+                            <span asp-validation-for="NameEn" class="text-danger"></span>
+                        </div>
 
-                    <div class="mb-3">
-                        <label asp-for="Breed" class="form-label"></label>
-                        <input asp-for="Breed" class="form-control" />
-                        <span asp-validation-for="Breed" class="text-danger"></span>
-                    </div>
+                        <div class="mb-3">
+                            <label asp-for="BreedUk" class="form-label"></label>
+                            <input asp-for="BreedUk" class="form-control" />
+                            <span asp-validation-for="BreedUk" class="text-danger"></span>
+                        </div>
 
-                    <div class="mb-3">
-                        <label asp-for="AgeMonths" class="form-label"></label>
-                        <input asp-for="AgeMonths" class="form-control" type="number" />
-                        <span asp-validation-for="AgeMonths" class="text-danger"></span>
-                    </div>
+                        <div class="mb-3">
+                            <label asp-for="BreedEn" class="form-label"></label>
+                            <input asp-for="BreedEn" class="form-control" />
+                            <span asp-validation-for="BreedEn" class="text-danger"></span>
+                        </div>
 
-                    <div class="mb-3">
-                        <label asp-for="Gender" class="form-label"></label>
-                        <select asp-for="Gender" class="form-select" asp-items="ViewBag.Gender">
-                            <option value="">-- Select gender --</option>
-                        </select>
-                        <span asp-validation-for="Gender" class="text-danger"></span>
-                    </div>
+                        <div class="mb-3">
+                            <label asp-for="SpeciesId" class="form-label"></label>
+                            <select asp-for="SpeciesId" class="form-select" asp-items="ViewBag.SpeciesId">
+                                <option value="">@L["Species_Select"]</option>
+                            </select>
+                            <span asp-validation-for="SpeciesId" class="text-danger"></span>
+                        </div>
 
-                    <div class="mb-3">
-                        <label asp-for="HealthStatus" class="form-label"></label>
-                        <select asp-for="HealthStatus" class="form-select" asp-items="ViewBag.HealthStatus">
-                            <option value="">-- Select health status --</option>
-                        </select>
-                        <span asp-validation-for="HealthStatus" class="text-danger"></span>
-                    </div>
+                        <div class="mb-3">
+                            <label asp-for="AgeMonths" class="form-label"></label>
+                            <input asp-for="AgeMonths" class="form-control" type="number" min="0" max="600" />
+                            <span asp-validation-for="AgeMonths" class="text-danger"></span>
+                        </div>
 
-                    <div class="mb-3">
-                        <label asp-for="Status" class="form-label"></label>
-                        <select asp-for="Status" class="form-select" asp-items="ViewBag.Status">
-                            <option value="">-- Select status --</option>
-                        </select>
-                        <span asp-validation-for="Status" class="text-danger"></span>
-                    </div>
+                        <div class="mb-3">
+                            <label asp-for="Gender" class="form-label"></label>
+                            <select asp-for="Gender" class="form-select" asp-items="ViewBag.Gender">
+                                <option value="">@L["Gender_Select"]</option>
+                            </select>
+                            <span asp-validation-for="Gender" class="text-danger"></span>
+                        </div>
 
-                    <div class="mb-3 d-flex align-items-end pb-3">
-                        <div class="form-check">
-                            <input asp-for="IsSterilized" class="form-check-input" />
-                            <label asp-for="IsSterilized" class="form-check-label"></label>
+                        <div class="mb-3">
+                            <label asp-for="HealthStatus" class="form-label"></label>
+                            <select asp-for="HealthStatus" class="form-select" asp-items="ViewBag.HealthStatus">
+                                <option value="">@L["Health_Select"]</option>
+                            </select>
+                            <span asp-validation-for="HealthStatus" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Status" class="form-label"></label>
+                            <select asp-for="Status" class="form-select" asp-items="ViewBag.Status">
+                                <option value="">@L["Status_Select"]</option>
+                            </select>
+                            <span asp-validation-for="Status" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3 d-flex align-items-end pb-3">
+                            <div class="form-check">
+                                <input asp-for="IsSterilized" class="form-check-input" />
+                                <label asp-for="IsSterilized" class="form-check-label"></label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="photoFile" class="form-label">@L["Animal_PhotoFile"]</label>
+                            <input type="file" id="photoFile" name="photoFile" class="form-control"
+                                   accept=".jpg,.jpeg,.png" data-photo-input="true"
+                                   data-photo-extension-error="@L["Val_Photo_Extension"]"
+                                   data-photo-size-error="@L["Val_Photo_Size"]" />
+                            @Html.ValidationMessage("photoFile", null, new { @class = "text-danger d-block" })
+                            <div class="form-hint">@L["Animals_Photo_Hint"]</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PhotoUrl" class="form-label"></label>
+                            <input asp-for="PhotoUrl" class="form-control" placeholder="/images/animals/paw.svg" />
+                            <span asp-validation-for="PhotoUrl" class="text-danger"></span>
+                            <div class="form-hint">@L["Animals_PhotoUrl_Hint"]</div>
+                        </div>
+
+                        <div class="mb-3 span-2">
+                            <label asp-for="DescriptionUk" class="form-label"></label>
+                            <textarea asp-for="DescriptionUk" class="form-control" rows="4"></textarea>
+                            <span asp-validation-for="DescriptionUk" class="text-danger"></span>
+                            <div class="form-hint">@L["Val_Animal_Description_Length"]</div>
+                        </div>
+
+                        <div class="mb-3 span-2">
+                            <label asp-for="DescriptionEn" class="form-label"></label>
+                            <textarea asp-for="DescriptionEn" class="form-control" rows="4"></textarea>
+                            <span asp-validation-for="DescriptionEn" class="text-danger"></span>
                         </div>
                     </div>
 
-                    <div class="mb-3 span-2">
-                        <label asp-for="PhotoUrl" class="form-label"></label>
-                        <input asp-for="PhotoUrl" class="form-control" placeholder="/images/animals/paw.svg or a full URL" />
-                        <span asp-validation-for="PhotoUrl" class="text-danger"></span>
+                    <div class="d-flex gap-2 mt-2">
+                        <button type="submit" class="btn btn-taupe px-4"><i class="bi bi-check2 me-1"></i> @L["Common_Save"]</button>
+                        <a asp-action="Index" class="btn btn-ghost">@L["Common_Cancel"]</a>
                     </div>
-
-                    <div class="mb-3 span-2">
-                        <label asp-for="Description" class="form-label"></label>
-                        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
-                        <span asp-validation-for="Description" class="text-danger"></span>
-                    </div>
-                </div>
-
-                <div class="d-flex gap-2 mt-2">
-                    <button type="submit" class="btn btn-taupe px-4"><i class="bi bi-check2 me-1"></i> Save</button>
-                    <a asp-action="Index" class="btn btn-ghost">Cancel</a>
-                </div>
-            </form>
+                </form>
+            </div>
         </div>
     </div>
 </div>

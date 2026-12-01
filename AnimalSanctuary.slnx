@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="AnimalSanctuary.csproj" />
+  <Project Path="AnimalSanctuary.Tests/AnimalSanctuary.Tests.csproj" />
 </Solution>

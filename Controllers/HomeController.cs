@@ -1,6 +1,7 @@
+using System.Globalization;
 using System.Diagnostics;
-using AnimalSanctuary.Data;
 using AnimalSanctuary.Models;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -15,7 +16,7 @@ namespace AnimalSanctuary.Controllers
         {
             _context = context;
         }
-        
+
         public IActionResult Index(string searchString, int? speciesFilter,
             string genderFilter, string healthFilter, string sortOrder)
         {
@@ -34,8 +35,10 @@ namespace AnimalSanctuary.Controllers
 
             if (!string.IsNullOrEmpty(searchString))
             {
-                animals = animals.Where(a => a.Name.Contains(searchString)
-                                          || a.Description.Contains(searchString));
+                animals = animals.Where(a => a.NameUk.Contains(searchString)
+                                          || a.NameEn.Contains(searchString)
+                                          || a.DescriptionUk.Contains(searchString)
+                                          || a.DescriptionEn.Contains(searchString));
             }
 
             if (speciesFilter.HasValue && speciesFilter.Value > 0)
@@ -56,7 +59,10 @@ namespace AnimalSanctuary.Controllers
             switch (sortOrder)
             {
                 case "name":
-                    animals = animals.OrderBy(a => a.Name);
+                    // Сортуємо за назвою тієї мови, яка зараз активна
+                    animals = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "uk"
+                        ? animals.OrderBy(a => a.NameUk)
+                        : animals.OrderBy(a => a.NameEn);
                     break;
                 case "age":
                     animals = animals.OrderBy(a => a.AgeMonths);
@@ -66,9 +72,41 @@ namespace AnimalSanctuary.Controllers
                     break;
             }
 
-            ViewBag.SpeciesList = new SelectList(_context.Species, "Id", "Name", speciesFilter);
+            var species = _context.Species
+                .AsNoTracking()
+                .ToList()
+                .OrderBy(s => s.LocalizedName)
+                .ToList();
+
+            ViewBag.SpeciesList = new SelectList(species, "Id", "LocalizedName", speciesFilter);
 
             return View(animals.ToList());
+        }
+
+        [HttpPost]
+        public IActionResult SetLanguage(string culture, string? returnUrl)
+        {
+            if (culture != "uk" && culture != "en")
+            {
+                culture = "uk";
+            }
+
+            Response.Cookies.Append(
+                CookieRequestCultureProvider.DefaultCookieName,
+                CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(culture)),
+                new CookieOptions
+                {
+                    Expires = DateTimeOffset.UtcNow.AddYears(1),
+                    IsEssential = true,
+                    Path = "/"
+                });
+
+            if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+            {
+                return LocalRedirect(returnUrl);
+            }
+
+            return RedirectToAction(nameof(Index));
         }
 
         public IActionResult About()
@@ -82,6 +120,11 @@ namespace AnimalSanctuary.Controllers
         }
 
         public IActionResult Contact()
+        {
+            return View();
+        }
+
+        public IActionResult Privacy()
         {
             return View();
         }

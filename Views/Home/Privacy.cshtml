@@ -1,6 +1,21 @@
-﻿@{
-    ViewData["Title"] = "Privacy Policy";
+@{
+    ViewData["Title"] = L["Privacy_Title"].Value;
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<div class="container pb-5">
+    <div class="page-head">
+        <div class="page-icon"><i class="bi bi-shield-check"></i></div>
+        <div>
+            <h1>@L["Privacy_Title"]</h1>
+            <p class="page-subtitle">@L["App_Name"]</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="panel">
+                <p class="mb-0">@L["Privacy_Text"]</p>
+            </div>
+        </div>
+    </div>
+</div>

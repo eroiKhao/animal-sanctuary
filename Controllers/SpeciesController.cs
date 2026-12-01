@@ -2,16 +2,20 @@ using AnimalSanctuary.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace AnimalSanctuary.Controllers
 {
     public class SpeciesController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public SpeciesController(ApplicationDbContext context)
+        public SpeciesController(ApplicationDbContext context,
+            IStringLocalizer<SharedResource> localizer)
         {
             _context = context;
+            _localizer = localizer;
         }
 
         public IActionResult Index()
@@ -20,7 +24,9 @@ namespace AnimalSanctuary.Controllers
                 .GroupBy(a => a.SpeciesId)
                 .ToDictionary(g => g.Key, g => g.Count());
 
-            return View(_context.Species.ToList());
+            return View(_context.Species.ToList()
+                .OrderBy(s => s.LocalizedName)
+                .ToList());
         }
 
         public IActionResult Details(int? id)
@@ -151,8 +157,12 @@ namespace AnimalSanctuary.Controllers
                 }
                 catch (DbUpdateException)
                 {
-                    ModelState.AddModelError(string.Empty,
-                        "You cannot delete this species while it still has animals in the catalog.");
+                    ModelState.AddModelError(string.Empty, _localizer["Species_DeleteRefused"].Value);
+
+                    ViewBag.AnimalCounts = _context.Animals
+                        .GroupBy(a => a.SpeciesId)
+                        .ToDictionary(g => g.Key, g => g.Count());
+
                     return View(species);
                 }
             }

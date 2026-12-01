@@ -1,22 +1,26 @@
-﻿@model IEnumerable<AnimalSanctuary.Models.Animal>
+@model IEnumerable<AnimalSanctuary.Models.Animal>
 @{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = L["Home_Title"].Value;
     bool isStaff = User.IsInRole("Manager") || User.IsInRole("Administrator");
+    string gender = ViewData["GenderFilter"]?.ToString() ?? "";
+    string health = ViewData["HealthFilter"]?.ToString() ?? "";
+    string sort = ViewData["SortOrder"]?.ToString() ?? "";
 }
 
 <section class="hero">
     <div class="container py-5">
-        <h1 class="mb-3">Every paw deserves<br />a loving home</h1>
-        <p class="lead mb-4">
-            We help homeless animals find new families. Browse our catalog,
-            save your favorites and submit an adoption application online.
-        </p>
-        <a href="#catalog" class="btn btn-taupe btn-lg me-2 px-4">
-            <i class="bi bi-search-heart me-1"></i> Find a Friend
-        </a>
-        <a asp-controller="Home" asp-action="SupportUs" class="btn btn-ghost btn-lg px-4">
-            <i class="bi bi-heart me-1"></i> Support Us
-        </a>
+        <div class="hero-copy">
+            <h1 class="mb-3">@L["Hero_TitleLine1"]<br />@L["Hero_TitleLine2"]</h1>
+            <p class="lead mb-4">@L["Hero_Lead"]</p>
+            <div class="d-grid gap-2 d-sm-flex">
+                <a href="#catalog" class="btn btn-taupe btn-lg px-4">
+                    <i class="bi bi-search-heart me-1"></i> @L["Hero_FindFriend"]
+                </a>
+                <a asp-controller="Home" asp-action="SupportUs" class="btn btn-ghost btn-lg px-4">
+                    <i class="bi bi-heart me-1"></i> @L["Nav_Support"]
+                </a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -25,25 +29,25 @@
         <div class="col-6 col-lg-3">
             <div class="card stat-card text-center py-4 h-100">
                 <div class="stat-number">@ViewBag.TotalAnimals</div>
-                <div class="text-muted small">animals in the shelter</div>
+                <div class="text-muted small">@L["Stat_TotalAnimals"]</div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card stat-card text-center py-4 h-100">
                 <div class="stat-number">@ViewBag.AvailableAnimals</div>
-                <div class="text-muted small">looking for a home</div>
+                <div class="text-muted small">@L["Stat_Available"]</div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card stat-card text-center py-4 h-100">
                 <div class="stat-number">@ViewBag.AdoptedAnimals</div>
-                <div class="text-muted small">already adopted</div>
+                <div class="text-muted small">@L["Stat_Adopted"]</div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card stat-card text-center py-4 h-100">
                 <div class="stat-number">@ViewBag.SpeciesCount</div>
-                <div class="text-muted small">species in the catalog</div>
+                <div class="text-muted small">@L["Stat_Species"]</div>
             </div>
         </div>
     </div>
@@ -52,13 +56,13 @@
 <section id="catalog" class="container pb-5">
     <div class="d-flex flex-wrap align-items-end justify-content-between mb-3">
         <div>
-            <p class="section-kicker mb-1">Our catalog</p>
-            <h2 class="section-title mb-0">Meet our animals</h2>
+            <p class="section-kicker mb-1">@L["Catalog_Kicker"]</p>
+            <h2 class="section-title mb-0">@L["Catalog_Title"]</h2>
         </div>
         @if (isStaff)
         {
             <a asp-controller="Animals" asp-action="Create" class="btn btn-taupe">
-                <i class="bi bi-plus-circle me-1"></i> Add New Animal
+                <i class="bi bi-plus-circle me-1"></i> @L["Catalog_AddAnimal"]
             </a>
         }
     </div>
@@ -66,70 +70,70 @@
     <form method="get" class="filter-bar" action="@Url.Action("Index", "Home")#catalog">
         <div class="row g-2 align-items-end">
             <div class="col-md-3">
-                <label class="form-label">Search</label>
+                <label class="form-label">@L["Common_Search"]</label>
                 <input type="text" name="searchString" value="@ViewData["SearchString"]"
-                       class="form-control" placeholder="Name or description..." />
+                       class="form-control" placeholder="@L["Filter_SearchPlaceholder"]" />
             </div>
             <div class="col-md-2">
-                <label class="form-label">Species</label>
+                <label class="form-label">@L["Animal_Species"]</label>
                 <select name="speciesFilter" class="form-select" asp-items="ViewBag.SpeciesList">
-                    <option value="">All species</option>
+                    <option value="">@L["Filter_AllSpecies"]</option>
                 </select>
             </div>
             <div class="col-md-2">
-                <label class="form-label">Gender</label>
+                <label class="form-label">@L["Animal_Gender"]</label>
                 <select name="genderFilter" class="form-select">
-                    <option value="">All</option>
-                    <option value="Male" selected="@(ViewData["GenderFilter"]?.ToString() == "Male")">Male</option>
-                    <option value="Female" selected="@(ViewData["GenderFilter"]?.ToString() == "Female")">Female</option>
+                    <option value="">@L["Common_All"]</option>
+                    <option value="Male" selected="@(gender == "Male")">@L["Gender_Male"]</option>
+                    <option value="Female" selected="@(gender == "Female")">@L["Gender_Female"]</option>
                 </select>
             </div>
             <div class="col-md-2">
-                <label class="form-label">Health</label>
+                <label class="form-label">@L["Animal_HealthStatus"]</label>
                 <select name="healthFilter" class="form-select">
-                    <option value="">All</option>
-                    <option selected="@(ViewData["HealthFilter"]?.ToString() == "Healthy")">Healthy</option>
-                    <option selected="@(ViewData["HealthFilter"]?.ToString() == "Under Treatment")">Under Treatment</option>
-                    <option selected="@(ViewData["HealthFilter"]?.ToString() == "Recovered")">Recovered</option>
+                    <option value="">@L["Common_All"]</option>
+                    <option value="Healthy" selected="@(health == "Healthy")">@L["Health_Healthy"]</option>
+                    <option value="Under Treatment" selected="@(health == "Under Treatment")">@L["Health_UnderTreatment"]</option>
+                    <option value="Recovered" selected="@(health == "Recovered")">@L["Health_Recovered"]</option>
                 </select>
             </div>
             <div class="col-md-3 d-flex gap-2">
                 <button type="submit" class="btn btn-taupe flex-grow-1">
-                    <i class="bi bi-search"></i> Search
+                    <i class="bi bi-search"></i> @L["Common_Search"]
                 </button>
-                <a asp-controller="Home" asp-action="Index" class="btn btn-ghost">Reset</a>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-ghost">@L["Common_Reset"]</a>
             </div>
         </div>
 
         <div class="sort-links mt-2 small text-muted">
-            Sort by:
+            @L["Common_SortBy"]
             <a asp-controller="Home" asp-action="Index" asp-route-sortOrder="" asp-fragment="catalog"
-               class="@(string.IsNullOrEmpty(ViewData["SortOrder"]?.ToString()) ? "active" : "")">Newest first</a> &middot;
+               class="@(string.IsNullOrEmpty(sort) ? "active" : "")">@L["Common_NewestFirst"]</a> &middot;
             <a asp-controller="Home" asp-action="Index" asp-route-sortOrder="name" asp-fragment="catalog"
-               class="@(ViewData["SortOrder"]?.ToString() == "name" ? "active" : "")">Name</a> &middot;
+               class="@(sort == "name" ? "active" : "")">@L["Common_ByName"]</a> &middot;
             <a asp-controller="Home" asp-action="Index" asp-route-sortOrder="age" asp-fragment="catalog"
-               class="@(ViewData["SortOrder"]?.ToString() == "age" ? "active" : "")">Youngest first</a>
+               class="@(sort == "age" ? "active" : "")">@L["Common_YoungestFirst"]</a>
         </div>
     </form>
 
     <p class="text-muted small mb-3">
         <i class="bi bi-heart-fill text-taupe"></i>
-        Found @Model.Count() animal(s), @Model.Count(a => a.Status == "Available") of them available.
+        @(string.Format(L["Catalog_FoundFormat"].Value, Model.Count(), Model.Count(a => a.Status == "Available")))
     </p>
 
     <partial name="_AnimalCards" model="Model" />
 </section>
 
 <section class="container pb-5">
-    <p class="section-kicker mb-1">Support us</p>
-    <h2 class="section-title mb-4">How can you help?</h2>
+    <p class="section-kicker mb-1">@L["Help_Kicker"]</p>
+    <h2 class="section-title mb-4">@L["Help_Title"]</h2>
     <div class="row g-3">
         <div class="col-md-4">
             <div class="card feature-card h-100">
                 <div class="card-body p-4">
                     <div class="feature-icon mb-3"><i class="bi bi-house-heart"></i></div>
-                    <h5 class="card-title">Adopt</h5>
-                    <p class="card-text text-muted small mb-0">Open an animal profile and submit an application to give it a family.</p>
+                    <h5 class="card-title">@L["Help_Adopt_Title"]</h5>
+                    <p class="card-text text-muted small mb-0">@L["Help_Adopt_Text"]</p>
                 </div>
             </div>
         </div>
@@ -137,8 +141,8 @@
             <div class="card feature-card h-100">
                 <div class="card-body p-4">
                     <div class="feature-icon mb-3"><i class="bi bi-people"></i></div>
-                    <h5 class="card-title">Volunteer</h5>
-                    <p class="card-text text-muted small mb-0">Visit the shelter, walk the dogs and help us take care of the animals.</p>
+                    <h5 class="card-title">@L["Help_Volunteer_Title"]</h5>
+                    <p class="card-text text-muted small mb-0">@L["Help_Volunteer_Text"]</p>
                 </div>
             </div>
         </div>
@@ -146,8 +150,8 @@
             <div class="card feature-card h-100">
                 <div class="card-body p-4">
                     <div class="feature-icon mb-3"><i class="bi bi-box2-heart"></i></div>
-                    <h5 class="card-title">Donate</h5>
-                    <p class="card-text text-muted small mb-0">Food, medicine and blankets - every little bit helps our animals.</p>
+                    <h5 class="card-title">@L["Help_Donate_Title"]</h5>
+                    <p class="card-text text-muted small mb-0">@L["Help_Donate_Text"]</p>
                 </div>
             </div>
         </div>

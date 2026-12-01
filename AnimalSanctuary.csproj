@@ -7,6 +7,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="AnimalSanctuary.Tests\**" />
+    <Content Remove="AnimalSanctuary.Tests\**" />
+    <EmbeddedResource Remove="AnimalSanctuary.Tests\**" />
+    <None Remove="AnimalSanctuary.Tests\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.*" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.32" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.32">

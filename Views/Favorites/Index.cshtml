@@ -1,28 +1,30 @@
 @model IEnumerable<AnimalSanctuary.Models.Favorite>
 @{
-    ViewData["Title"] = "My Favorites";
+    ViewData["Title"] = L["Fav_Title"].Value;
 }
 
-<div class="page-head">
-    <div class="page-icon"><i class="bi bi-heart-fill"></i></div>
-    <div>
-        <h1>My Favorites</h1>
-        <p class="page-subtitle">Animals you have saved for later: @Model.Count()</p>
+<div class="container pb-5">
+    <div class="page-head">
+        <div class="page-icon"><i class="bi bi-heart-fill"></i></div>
+        <div>
+            <h1>@L["Fav_Title"]</h1>
+            <p class="page-subtitle">@(string.Format(L["Fav_Subtitle"].Value, Model.Count()))</p>
+        </div>
+        <div class="page-actions">
+            <a href="/#catalog" class="btn btn-taupe"><i class="bi bi-plus-circle me-1"></i> @L["Fav_FindMore"]</a>
+        </div>
     </div>
-    <div class="page-actions">
-        <a href="/#catalog" class="btn btn-taupe"><i class="bi bi-plus-circle me-1"></i> Find More Animals</a>
-    </div>
+
+    @if (Model.Any())
+    {
+        <partial name="_AnimalCards" model="Model.Select(f => f.Animal!)" />
+    }
+    else
+    {
+        <div class="panel empty-state">
+            <i class="bi bi-heart"></i>
+            <p class="mt-2 mb-2">@L["Fav_Empty"]</p>
+            <a href="/#catalog" class="btn btn-taupe">@L["Req_My_BrowseCatalog"]</a>
+        </div>
+    }
 </div>
-
-@if (Model.Any())
-{
-    <partial name="_AnimalCards" model="Model.Select(f => f.Animal!)" />
-}
-else
-{
-    <div class="panel empty-state">
-        <i class="bi bi-heart"></i>
-        <p class="mt-2 mb-2">Your favorites list is empty.</p>
-        <a href="/#catalog" class="btn btn-taupe">Browse the Catalog</a>
-    </div>
-}

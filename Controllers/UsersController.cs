@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace AnimalSanctuary.Controllers
 {
@@ -10,10 +11,13 @@ namespace AnimalSanctuary.Controllers
     public class UsersController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public UsersController(UserManager<ApplicationUser> userManager)
+        public UsersController(UserManager<ApplicationUser> userManager,
+            IStringLocalizer<SharedResource> localizer)
         {
             _userManager = userManager;
+            _localizer = localizer;
         }
 
         public async Task<IActionResult> Index()
@@ -49,7 +53,7 @@ namespace AnimalSanctuary.Controllers
 
             if (await _userManager.IsInRoleAsync(user, "Administrator"))
             {
-                TempData["UsersError"] = "The Administrator role cannot be changed here.";
+                TempData["UsersError"] = _localizer["Users_AdminLocked"].Value;
                 return RedirectToAction(nameof(Index));
             }
 

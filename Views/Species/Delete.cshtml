@@ -1,52 +1,58 @@
 @model AnimalSanctuary.Models.Species
 @{
-    ViewData["Title"] = "Delete Species";
+    ViewData["Title"] = L["Species_Delete_Title"].Value;
     var counts = (Dictionary<int, int>)ViewBag.AnimalCounts;
     counts.TryGetValue(Model.Id, out int animalCount);
 }
 
-<div class="page-head">
-    <div class="page-icon"><i class="bi bi-trash"></i></div>
-    <div>
-        <h1>Delete Species</h1>
-        <p class="page-subtitle">Are you sure you want to delete "@Model.Name"?</p>
+<div class="container pb-5">
+    <div class="page-head">
+        <div class="page-icon"><i class="bi bi-trash"></i></div>
+        <div>
+            <h1>@L["Species_Delete_Title"]</h1>
+            <p class="page-subtitle">@(string.Format(L["Species_Delete_Subtitle"].Value, Model.LocalizedName))</p>
+        </div>
+        <div class="page-actions">
+            <a asp-action="Index" class="btn btn-ghost"><i class="bi bi-arrow-left me-1"></i> @L["Common_BackToList"]</a>
+        </div>
     </div>
-    <div class="page-actions">
-        <a asp-action="Index" class="btn btn-ghost"><i class="bi bi-arrow-left me-1"></i> Back to List</a>
-    </div>
-</div>
 
-<div class="row">
-    <div class="col-lg-6">
-        <div class="panel">
-            @if (animalCount > 0)
-            {
-                <div class="alert alert-warning d-flex align-items-center gap-2">
-                    <i class="bi bi-exclamation-triangle"></i>
-                    This species still has @animalCount animal(s) in the catalog - deletion will be refused.
-                </div>
-            }
-            else
-            {
-                <div class="alert alert-danger d-flex align-items-center gap-2">
-                    <i class="bi bi-exclamation-triangle"></i> This action cannot be undone.
-                </div>
-            }
+    <div class="row">
+        <div class="col-lg-7">
+            <div class="panel">
+                <div asp-validation-summary="ModelOnly" class="validation-summary-errors mb-3"></div>
 
-            <dl class="row details-dl mb-4">
-                <dt class="col-sm-4">Species name</dt>
-                <dd class="col-sm-8"><span class="fw-bold">@Model.Name</span></dd>
-                <dt class="col-sm-4">Animals</dt>
-                <dd class="col-sm-8">@animalCount animal(s)</dd>
-            </dl>
+                @if (animalCount > 0)
+                {
+                    <div class="alert alert-warning d-flex align-items-center gap-2">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        @(string.Format(L["Species_HasAnimals"].Value, animalCount))
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-danger d-flex align-items-center gap-2">
+                        <i class="bi bi-exclamation-triangle"></i> @L["Common_CannotUndo"]
+                    </div>
+                }
 
-            <form asp-action="Delete">
-                <input type="hidden" asp-for="Id" />
-                <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-soft-danger px-4"><i class="bi bi-trash me-1"></i> Delete</button>
-                    <a asp-action="Index" class="btn btn-ghost">Cancel</a>
-                </div>
-            </form>
+                <dl class="row details-dl mb-4">
+                    <dt class="col-sm-4">@L["Species_NameUk"]</dt>
+                    <dd class="col-sm-8"><span class="fw-bold">@Model.NameUk</span></dd>
+                    <dt class="col-sm-4">@L["Species_NameEn"]</dt>
+                    <dd class="col-sm-8"><span class="fw-bold">@Model.NameEn</span></dd>
+                    <dt class="col-sm-4">@L["Species_AnimalsInCatalog"]</dt>
+                    <dd class="col-sm-8">@(string.Format(L["Species_AnimalsCount"].Value, animalCount))</dd>
+                </dl>
+
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-soft-danger px-4"><i class="bi bi-trash me-1"></i> @L["Common_Delete"]</button>
+                        <a asp-action="Index" class="btn btn-ghost">@L["Common_Cancel"]</a>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </div>

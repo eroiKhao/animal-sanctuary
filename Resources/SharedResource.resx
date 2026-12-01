@@ -1,0 +1,1060 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Name" xml:space="preserve">
+    <value>Animal Sanctuary</value>
+  </data>
+  <data name="App_Tagline" xml:space="preserve">
+    <value>A shelter where every paw matters.</value>
+  </data>
+  <data name="Nav_Catalog" xml:space="preserve">
+    <value>Catalog</value>
+  </data>
+  <data name="Nav_About" xml:space="preserve">
+    <value>About Us</value>
+  </data>
+  <data name="Nav_Support" xml:space="preserve">
+    <value>Support Us</value>
+  </data>
+  <data name="Nav_Contact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="Nav_Favorites" xml:space="preserve">
+    <value>Favorites</value>
+  </data>
+  <data name="Nav_ManagerPanel" xml:space="preserve">
+    <value>Manager Panel</value>
+  </data>
+  <data name="Nav_AnimalCards" xml:space="preserve">
+    <value>Animal Cards</value>
+  </data>
+  <data name="Nav_SpeciesDirectory" xml:space="preserve">
+    <value>Species Directory</value>
+  </data>
+  <data name="Nav_Applications" xml:space="preserve">
+    <value>Applications</value>
+  </data>
+  <data name="Nav_Users" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Nav_MyApplications" xml:space="preserve">
+    <value>My Applications</value>
+  </data>
+  <data name="Nav_Logout" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+  <data name="Nav_Login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="Nav_Register" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="Nav_SignedInAs" xml:space="preserve">
+    <value>Signed in as</value>
+  </data>
+  <data name="Nav_ToggleNav" xml:space="preserve">
+    <value>Toggle navigation</value>
+  </data>
+  <data name="Nav_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Lang_Uk" xml:space="preserve">
+    <value>Ukrainian</value>
+  </data>
+  <data name="Lang_En" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Common_SaveChanges" xml:space="preserve">
+    <value>Save Changes</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Common_Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Common_BackToList" xml:space="preserve">
+    <value>Back to List</value>
+  </data>
+  <data name="Common_BackToCatalog" xml:space="preserve">
+    <value>Back to Catalog</value>
+  </data>
+  <data name="Common_Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Common_Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Common_Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Common_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Common_None" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="Common_SortBy" xml:space="preserve">
+    <value>Sort by:</value>
+  </data>
+  <data name="Common_NewestFirst" xml:space="preserve">
+    <value>Newest first</value>
+  </data>
+  <data name="Common_ByName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Common_YoungestFirst" xml:space="preserve">
+    <value>Youngest first</value>
+  </data>
+  <data name="Common_Optional" xml:space="preserve">
+    <value>optional</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Common_Years" xml:space="preserve">
+    <value>yr.</value>
+  </data>
+  <data name="Common_Months" xml:space="preserve">
+    <value>mo.</value>
+  </data>
+  <data name="Common_Process" xml:space="preserve">
+    <value>Process</value>
+  </data>
+  <data name="Common_Role" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Common_Phone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="Common_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Common_Registered" xml:space="preserve">
+    <value>Registered</value>
+  </data>
+  <data name="Common_CannotUndo" xml:space="preserve">
+    <value>This action cannot be undone.</value>
+  </data>
+  <data name="Home_Title" xml:space="preserve">
+    <value>Home Page</value>
+  </data>
+  <data name="Hero_TitleLine1" xml:space="preserve">
+    <value>Every fluffy friend</value>
+  </data>
+  <data name="Hero_TitleLine2" xml:space="preserve">
+    <value>deserves a loving home</value>
+  </data>
+  <data name="Hero_Lead" xml:space="preserve">
+    <value>We help homeless animals find new families. Browse our catalog, save your favorites and submit an adoption application online.</value>
+  </data>
+  <data name="Hero_FindFriend" xml:space="preserve">
+    <value>Find a Friend</value>
+  </data>
+  <data name="Stat_TotalAnimals" xml:space="preserve">
+    <value>animals in the shelter</value>
+  </data>
+  <data name="Stat_Available" xml:space="preserve">
+    <value>looking for a home</value>
+  </data>
+  <data name="Stat_Adopted" xml:space="preserve">
+    <value>already adopted</value>
+  </data>
+  <data name="Stat_Species" xml:space="preserve">
+    <value>species in the catalog</value>
+  </data>
+  <data name="Catalog_Kicker" xml:space="preserve">
+    <value>Our catalog</value>
+  </data>
+  <data name="Catalog_Title" xml:space="preserve">
+    <value>Meet our animals</value>
+  </data>
+  <data name="Catalog_AddAnimal" xml:space="preserve">
+    <value>Add New Animal</value>
+  </data>
+  <data name="Catalog_FoundFormat" xml:space="preserve">
+    <value>Found {0} animal(s), {1} of them available.</value>
+  </data>
+  <data name="Catalog_Empty" xml:space="preserve">
+    <value>No animals match your search. Try other filters.</value>
+  </data>
+  <data name="Filter_SearchPlaceholder" xml:space="preserve">
+    <value>Name or description...</value>
+  </data>
+  <data name="Filter_AllSpecies" xml:space="preserve">
+    <value>All species</value>
+  </data>
+  <data name="Gender_Male" xml:space="preserve">
+    <value>Male</value>
+  </data>
+  <data name="Gender_Female" xml:space="preserve">
+    <value>Female</value>
+  </data>
+  <data name="Gender_Select" xml:space="preserve">
+    <value>-- Select gender --</value>
+  </data>
+  <data name="Health_Healthy" xml:space="preserve">
+    <value>Healthy</value>
+  </data>
+  <data name="Health_UnderTreatment" xml:space="preserve">
+    <value>Under Treatment</value>
+  </data>
+  <data name="Health_Recovered" xml:space="preserve">
+    <value>Recovered</value>
+  </data>
+  <data name="Health_Select" xml:space="preserve">
+    <value>-- Select health status --</value>
+  </data>
+  <data name="Status_Available" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="Status_Reserved" xml:space="preserve">
+    <value>Reserved</value>
+  </data>
+  <data name="Status_Adopted" xml:space="preserve">
+    <value>Adopted</value>
+  </data>
+  <data name="Status_Select" xml:space="preserve">
+    <value>-- Select status --</value>
+  </data>
+  <data name="Species_Select" xml:space="preserve">
+    <value>-- Select species --</value>
+  </data>
+  <data name="Help_Kicker" xml:space="preserve">
+    <value>Support us</value>
+  </data>
+  <data name="Help_Title" xml:space="preserve">
+    <value>How can you help?</value>
+  </data>
+  <data name="Help_Adopt_Title" xml:space="preserve">
+    <value>Adopt</value>
+  </data>
+  <data name="Help_Adopt_Text" xml:space="preserve">
+    <value>Open an animal profile and submit an application to give it a family.</value>
+  </data>
+  <data name="Help_Volunteer_Title" xml:space="preserve">
+    <value>Volunteer</value>
+  </data>
+  <data name="Help_Volunteer_Text" xml:space="preserve">
+    <value>Visit the shelter, walk the dogs and help us take care of the animals.</value>
+  </data>
+  <data name="Help_Donate_Title" xml:space="preserve">
+    <value>Donate</value>
+  </data>
+  <data name="Help_Donate_Text" xml:space="preserve">
+    <value>Food, medicine and blankets - every little bit helps our animals.</value>
+  </data>
+  <data name="Card_Sterilized" xml:space="preserve">
+    <value>Sterilized</value>
+  </data>
+  <data name="Card_NotSterilized" xml:space="preserve">
+    <value>Not sterilized</value>
+  </data>
+  <data name="Animal_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Animal_Species" xml:space="preserve">
+    <value>Species</value>
+  </data>
+  <data name="Animal_Breed" xml:space="preserve">
+    <value>Breed</value>
+  </data>
+  <data name="Animal_AgeMonths" xml:space="preserve">
+    <value>Age (months)</value>
+  </data>
+  <data name="Animal_Age" xml:space="preserve">
+    <value>Age</value>
+  </data>
+  <data name="Animal_Gender" xml:space="preserve">
+    <value>Gender</value>
+  </data>
+  <data name="Animal_HealthStatus" xml:space="preserve">
+    <value>Health status</value>
+  </data>
+  <data name="Animal_IsSterilized" xml:space="preserve">
+    <value>Sterilized</value>
+  </data>
+  <data name="Animal_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Animal_Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Animal_PhotoUrl" xml:space="preserve">
+    <value>Photo URL</value>
+  </data>
+  <data name="Animal_PhotoFile" xml:space="preserve">
+    <value>Photo file</value>
+  </data>
+  <data name="Animal_CreatedAt" xml:space="preserve">
+    <value>Added</value>
+  </data>
+  <data name="Animal_NameUk" xml:space="preserve">
+    <value>Name (Ukrainian)</value>
+  </data>
+  <data name="Animal_NameEn" xml:space="preserve">
+    <value>Name (English)</value>
+  </data>
+  <data name="Animal_BreedUk" xml:space="preserve">
+    <value>Breed (Ukrainian)</value>
+  </data>
+  <data name="Animal_BreedEn" xml:space="preserve">
+    <value>Breed (English)</value>
+  </data>
+  <data name="Animal_DescriptionUk" xml:space="preserve">
+    <value>Description (Ukrainian)</value>
+  </data>
+  <data name="Animal_DescriptionEn" xml:space="preserve">
+    <value>Description (English)</value>
+  </data>
+  <data name="Animals_Index_Title" xml:space="preserve">
+    <value>Animal Cards</value>
+  </data>
+  <data name="Animals_Index_Subtitle" xml:space="preserve">
+    <value>Manage the shelter catalog: {0} record(s)</value>
+  </data>
+  <data name="Animals_Index_Empty" xml:space="preserve">
+    <value>No animals found for the current filters.</value>
+  </data>
+  <data name="Animals_Create_Title" xml:space="preserve">
+    <value>Add New Animal</value>
+  </data>
+  <data name="Animals_Create_Subtitle" xml:space="preserve">
+    <value>Fill in the card of the new shelter resident</value>
+  </data>
+  <data name="Animals_Edit_Title" xml:space="preserve">
+    <value>Edit "{0}"</value>
+  </data>
+  <data name="Animals_Edit_Subtitle" xml:space="preserve">
+    <value>Update the animal card</value>
+  </data>
+  <data name="Animals_Delete_Title" xml:space="preserve">
+    <value>Delete "{0}"</value>
+  </data>
+  <data name="Animals_Delete_Subtitle" xml:space="preserve">
+    <value>Are you sure you want to remove this animal from the catalog?</value>
+  </data>
+  <data name="Animals_Details_AddedOn" xml:space="preserve">
+    <value>Added on {0}</value>
+  </data>
+  <data name="Animals_Details_ApplyButton" xml:space="preserve">
+    <value>Apply for Adoption / Visit</value>
+  </data>
+  <data name="Animals_Details_LoginToApply" xml:space="preserve">
+    <value>Login to apply for Adoption / Visit</value>
+  </data>
+  <data name="Animals_Details_OnlyRegistered" xml:space="preserve">
+    <value>Only registered users can submit applications.</value>
+  </data>
+  <data name="Animals_Details_Closed" xml:space="preserve">
+    <value>Applications closed - the animal is {0}</value>
+  </data>
+  <data name="Animals_Details_AddFavorite" xml:space="preserve">
+    <value>Add to Favorites</value>
+  </data>
+  <data name="Animals_Details_LoginFavorite" xml:space="preserve">
+    <value>Login to save Favorites</value>
+  </data>
+  <data name="Animals_Photo_Hint" xml:space="preserve">
+    <value>Allowed formats: JPG, JPEG, PNG. Maximum size: 2 MB.</value>
+  </data>
+  <data name="Animals_Photo_Current" xml:space="preserve">
+    <value>Current photo</value>
+  </data>
+  <data name="Animals_Photo_Replace" xml:space="preserve">
+    <value>Upload a new file to replace the current photo.</value>
+  </data>
+  <data name="Animals_PhotoUrl_Hint" xml:space="preserve">
+    <value>You can leave this empty and upload a file instead.</value>
+  </data>
+  <data name="Species_Title" xml:space="preserve">
+    <value>Species Directory</value>
+  </data>
+  <data name="Species_Subtitle" xml:space="preserve">
+    <value>Species are used to group animals in the catalog and in the filters</value>
+  </data>
+  <data name="Species_Add" xml:space="preserve">
+    <value>Add New Species</value>
+  </data>
+  <data name="Species_Create_Subtitle" xml:space="preserve">
+    <value>Create a new category for the catalog</value>
+  </data>
+  <data name="Species_Edit_Title" xml:space="preserve">
+    <value>Edit Species</value>
+  </data>
+  <data name="Species_Edit_Subtitle" xml:space="preserve">
+    <value>Rename the category "{0}"</value>
+  </data>
+  <data name="Species_Delete_Title" xml:space="preserve">
+    <value>Delete Species</value>
+  </data>
+  <data name="Species_Delete_Subtitle" xml:space="preserve">
+    <value>Are you sure you want to delete "{0}"?</value>
+  </data>
+  <data name="Species_Details_Title" xml:space="preserve">
+    <value>Species Details</value>
+  </data>
+  <data name="Species_NameUk" xml:space="preserve">
+    <value>Name (Ukrainian)</value>
+  </data>
+  <data name="Species_NameEn" xml:space="preserve">
+    <value>Name (English)</value>
+  </data>
+  <data name="Species_AnimalsInCatalog" xml:space="preserve">
+    <value>Animals in catalog</value>
+  </data>
+  <data name="Species_AnimalsCount" xml:space="preserve">
+    <value>{0} animal(s)</value>
+  </data>
+  <data name="Species_ShowInCatalog" xml:space="preserve">
+    <value>Show in Catalog</value>
+  </data>
+  <data name="Species_HasAnimals" xml:space="preserve">
+    <value>This species still has {0} animal(s) in the catalog - deletion will be refused.</value>
+  </data>
+  <data name="Species_DeleteRefused" xml:space="preserve">
+    <value>You cannot delete this species while it still has animals in the catalog.</value>
+  </data>
+  <data name="Species_Placeholder_Uk" xml:space="preserve">
+    <value>e.g. Плазуни</value>
+  </data>
+  <data name="Species_Placeholder_En" xml:space="preserve">
+    <value>e.g. Reptiles</value>
+  </data>
+  <data name="Req_RequestType" xml:space="preserve">
+    <value>Request type</value>
+  </data>
+  <data name="Req_PhoneNumber" xml:space="preserve">
+    <value>Contact phone</value>
+  </data>
+  <data name="Req_HousingType" xml:space="preserve">
+    <value>Living conditions</value>
+  </data>
+  <data name="Req_HasOtherPets" xml:space="preserve">
+    <value>I already have other pets at home</value>
+  </data>
+  <data name="Req_PreferredVisitDate" xml:space="preserve">
+    <value>Preferred visit date</value>
+  </data>
+  <data name="Req_ApplicantComment" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="Req_ManagerComment" xml:space="preserve">
+    <value>Manager comment</value>
+  </data>
+  <data name="Req_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Req_CreatedAt" xml:space="preserve">
+    <value>Submitted</value>
+  </data>
+  <data name="Req_Applicant" xml:space="preserve">
+    <value>Applicant</value>
+  </data>
+  <data name="Req_Animal" xml:space="preserve">
+    <value>Animal</value>
+  </data>
+  <data name="Req_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Req_Housing" xml:space="preserve">
+    <value>Housing</value>
+  </data>
+  <data name="Req_VisitDate" xml:space="preserve">
+    <value>Visit date</value>
+  </data>
+  <data name="Type_Adoption" xml:space="preserve">
+    <value>Adopt to Family</value>
+  </data>
+  <data name="Type_AdoptionShort" xml:space="preserve">
+    <value>Adoption</value>
+  </data>
+  <data name="Type_Visit" xml:space="preserve">
+    <value>Introductory Visit / Walk</value>
+  </data>
+  <data name="Type_VisitShort" xml:space="preserve">
+    <value>Visit</value>
+  </data>
+  <data name="Type_Select" xml:space="preserve">
+    <value>-- Select request type --</value>
+  </data>
+  <data name="Housing_Apartment" xml:space="preserve">
+    <value>Apartment</value>
+  </data>
+  <data name="Housing_House" xml:space="preserve">
+    <value>Private House</value>
+  </data>
+  <data name="Housing_Select" xml:space="preserve">
+    <value>-- Select housing type --</value>
+  </data>
+  <data name="ReqStatus_Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="ReqStatus_Approved" xml:space="preserve">
+    <value>Approved</value>
+  </data>
+  <data name="ReqStatus_Rejected" xml:space="preserve">
+    <value>Rejected</value>
+  </data>
+  <data name="Req_Create_Title" xml:space="preserve">
+    <value>Application for "{0}"</value>
+  </data>
+  <data name="Req_Create_Subtitle" xml:space="preserve">
+    <value>Fill in the questionnaire - our manager will contact you within 1-2 days</value>
+  </data>
+  <data name="Req_Create_BackToProfile" xml:space="preserve">
+    <value>Back to Profile</value>
+  </data>
+  <data name="Req_Create_Submit" xml:space="preserve">
+    <value>Submit Application</value>
+  </data>
+  <data name="Req_Create_CommentPlaceholder" xml:space="preserve">
+    <value>Tell us a few words about your family and living conditions...</value>
+  </data>
+  <data name="Req_Manage_Title" xml:space="preserve">
+    <value>Applications</value>
+  </data>
+  <data name="Req_Manage_Subtitle" xml:space="preserve">
+    <value>Incoming adoption and visit requests from users</value>
+  </data>
+  <data name="Req_Manage_PendingBadge" xml:space="preserve">
+    <value>{0} pending</value>
+  </data>
+  <data name="Req_Manage_Empty" xml:space="preserve">
+    <value>No applications found for this filter.</value>
+  </data>
+  <data name="Req_Manage_Review" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="Req_Manage_ReviewTitle" xml:space="preserve">
+    <value>Review application for "{0}"</value>
+  </data>
+  <data name="Req_Manage_Approve" xml:space="preserve">
+    <value>Approve</value>
+  </data>
+  <data name="Req_Manage_Reject" xml:space="preserve">
+    <value>Reject</value>
+  </data>
+  <data name="Req_Manage_CommentPlaceholder" xml:space="preserve">
+    <value>Optional feedback for the user</value>
+  </data>
+  <data name="Req_Manage_CommentLabel" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="Req_Manage_HasOtherPets" xml:space="preserve">
+    <value>has other pets</value>
+  </data>
+  <data name="Req_Manage_NoOtherPets" xml:space="preserve">
+    <value>no other pets</value>
+  </data>
+  <data name="Req_My_Title" xml:space="preserve">
+    <value>My Applications</value>
+  </data>
+  <data name="Req_My_Subtitle" xml:space="preserve">
+    <value>Track the status of your submitted applications</value>
+  </data>
+  <data name="Req_My_Empty" xml:space="preserve">
+    <value>You have not submitted any applications yet.</value>
+  </data>
+  <data name="Req_My_Feedback" xml:space="preserve">
+    <value>Manager feedback</value>
+  </data>
+  <data name="Req_My_RegisteredOn" xml:space="preserve">
+    <value>Registered on</value>
+  </data>
+  <data name="Req_My_BrowseCatalog" xml:space="preserve">
+    <value>Browse the Catalog</value>
+  </data>
+  <data name="Req_Success" xml:space="preserve">
+    <value>Your application for {0} has been submitted! Our manager will contact you soon.</value>
+  </data>
+  <data name="Req_Closed" xml:space="preserve">
+    <value>Sorry, applications for {0} are closed - the animal is already {1}.</value>
+  </data>
+  <data name="Fav_Title" xml:space="preserve">
+    <value>My Favorites</value>
+  </data>
+  <data name="Fav_Subtitle" xml:space="preserve">
+    <value>Animals you have saved for later: {0}</value>
+  </data>
+  <data name="Fav_Empty" xml:space="preserve">
+    <value>Your favorites list is empty.</value>
+  </data>
+  <data name="Fav_FindMore" xml:space="preserve">
+    <value>Find More Animals</value>
+  </data>
+  <data name="Fav_Toggle" xml:space="preserve">
+    <value>Add to / remove from Favorites</value>
+  </data>
+  <data name="Users_Title" xml:space="preserve">
+    <value>User Management</value>
+  </data>
+  <data name="Users_Subtitle" xml:space="preserve">
+    <value>Assign or revoke the "Manager" role (Administrator only)</value>
+  </data>
+  <data name="Users_User" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Users_Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Users_MakeManager" xml:space="preserve">
+    <value>Make Manager</value>
+  </data>
+  <data name="Users_RevokeManager" xml:space="preserve">
+    <value>Revoke Manager</value>
+  </data>
+  <data name="Users_RoleAdmin" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="Users_RoleManager" xml:space="preserve">
+    <value>Manager</value>
+  </data>
+  <data name="Users_RoleUser" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Users_AdminLocked" xml:space="preserve">
+    <value>The Administrator role cannot be changed here.</value>
+  </data>
+  <data name="Acc_FirstName" xml:space="preserve">
+    <value>First name</value>
+  </data>
+  <data name="Acc_LastName" xml:space="preserve">
+    <value>Last name</value>
+  </data>
+  <data name="Acc_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Acc_Phone" xml:space="preserve">
+    <value>Phone number</value>
+  </data>
+  <data name="Acc_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Acc_ConfirmPassword" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="Acc_RememberMe" xml:space="preserve">
+    <value>Remember me</value>
+  </data>
+  <data name="Acc_ShowPassword" xml:space="preserve">
+    <value>Show or hide password</value>
+  </data>
+  <data name="Login_Title" xml:space="preserve">
+    <value>Welcome back</value>
+  </data>
+  <data name="Login_Subtitle" xml:space="preserve">
+    <value>Sign in to save favorites and submit applications.</value>
+  </data>
+  <data name="Login_NoAccount" xml:space="preserve">
+    <value>No account yet?</value>
+  </data>
+  <data name="Login_CreateOne" xml:space="preserve">
+    <value>Create one here</value>
+  </data>
+  <data name="Login_Invalid" xml:space="preserve">
+    <value>Invalid email or password.</value>
+  </data>
+  <data name="Login_Demo" xml:space="preserve">
+    <value>Demo accounts:</value>
+  </data>
+  <data name="Register_Title" xml:space="preserve">
+    <value>Create your account</value>
+  </data>
+  <data name="Register_Subtitle" xml:space="preserve">
+    <value>Join our shelter community - it takes less than a minute.</value>
+  </data>
+  <data name="Register_HasAccount" xml:space="preserve">
+    <value>Already have an account?</value>
+  </data>
+  <data name="Register_SignIn" xml:space="preserve">
+    <value>Sign in here</value>
+  </data>
+  <data name="Denied_Title" xml:space="preserve">
+    <value>Access Denied</value>
+  </data>
+  <data name="Denied_Text" xml:space="preserve">
+    <value>You do not have permission to open this page.</value>
+  </data>
+  <data name="Denied_Home" xml:space="preserve">
+    <value>Back to Home</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>About Us</value>
+  </data>
+  <data name="About_Lead" xml:space="preserve">
+    <value>Our mission is simple: every animal deserves a warm home and a loving family.</value>
+  </data>
+  <data name="About_Shelter_Title" xml:space="preserve">
+    <value>Our shelter</value>
+  </data>
+  <data name="About_Shelter_P1" xml:space="preserve">
+    <value>Animal Sanctuary is a non-profit shelter that takes care of homeless dogs, cats, rodents and birds. We provide the animals with medical treatment, vaccination, sterilization and daily care while they wait for a new family.</value>
+  </data>
+  <data name="About_Shelter_P2" xml:space="preserve">
+    <value>The shelter was founded by a group of volunteers and lives on donations. During the last year our team found families for more than a hundred animals.</value>
+  </data>
+  <data name="About_How_Title" xml:space="preserve">
+    <value>How adoption works</value>
+  </data>
+  <data name="About_How_1" xml:space="preserve">
+    <value>Choose an animal in the catalog whose status is "Available".</value>
+  </data>
+  <data name="About_How_2" xml:space="preserve">
+    <value>Fill in the short application form on the animal's page.</value>
+  </data>
+  <data name="About_How_3" xml:space="preserve">
+    <value>Visit the shelter, meet the animal and talk to our staff.</value>
+  </data>
+  <data name="About_How_4" xml:space="preserve">
+    <value>Take your new friend home. Congratulations!</value>
+  </data>
+  <data name="About_Faq_Title" xml:space="preserve">
+    <value>Frequently asked questions</value>
+  </data>
+  <data name="About_Faq_Kicker" xml:space="preserve">
+    <value>Good to know</value>
+  </data>
+  <data name="About_Faq_Q1" xml:space="preserve">
+    <value>Is adoption really free?</value>
+  </data>
+  <data name="About_Faq_A1" xml:space="preserve">
+    <value>Yes. We do not sell animals. We only ask you to take good care of your new friend and, if possible, support the shelter with food or a small donation.</value>
+  </data>
+  <data name="About_Faq_Q2" xml:space="preserve">
+    <value>Can I return the animal if it does not work out?</value>
+  </data>
+  <data name="About_Faq_A2" xml:space="preserve">
+    <value>We kindly ask you to think carefully before adopting. But if circumstances change, contact us - the animal can always come back to the shelter.</value>
+  </data>
+  <data name="About_Faq_Q3" xml:space="preserve">
+    <value>Are all animals vaccinated?</value>
+  </data>
+  <data name="About_Faq_A3" xml:space="preserve">
+    <value>Every animal receives a veterinary check-up and vaccination on arrival. The health status of each animal is shown in its catalog card.</value>
+  </data>
+  <data name="Support_Title" xml:space="preserve">
+    <value>Support Us</value>
+  </data>
+  <data name="Support_Lead" xml:space="preserve">
+    <value>You cannot adopt right now? There are many other ways to help our animals!</value>
+  </data>
+  <data name="Support_Money_Title" xml:space="preserve">
+    <value>Financial donations</value>
+  </data>
+  <data name="Support_Money_Text" xml:space="preserve">
+    <value>Money goes to food, veterinary treatment and shelter repairs.</value>
+  </data>
+  <data name="Support_Money_Purpose" xml:space="preserve">
+    <value>Purpose of payment: "Charity - Animal Sanctuary".</value>
+  </data>
+  <data name="Support_Supplies_Title" xml:space="preserve">
+    <value>Needed supplies</value>
+  </data>
+  <data name="Support_Supplies_Text" xml:space="preserve">
+    <value>You can bring these items directly to the shelter:</value>
+  </data>
+  <data name="Support_Item_Food" xml:space="preserve">
+    <value>Dry food</value>
+  </data>
+  <data name="Support_Item_Medicine" xml:space="preserve">
+    <value>Medicine</value>
+  </data>
+  <data name="Support_Item_Blankets" xml:space="preserve">
+    <value>Blankets</value>
+  </data>
+  <data name="Support_Item_Bowls" xml:space="preserve">
+    <value>Bowls</value>
+  </data>
+  <data name="Support_Item_Toys" xml:space="preserve">
+    <value>Toys</value>
+  </data>
+  <data name="Support_Item_Litter" xml:space="preserve">
+    <value>Cat litter</value>
+  </data>
+  <data name="Support_Item_Leashes" xml:space="preserve">
+    <value>Leashes</value>
+  </data>
+  <data name="Support_Volunteer_Title" xml:space="preserve">
+    <value>Become a volunteer</value>
+  </data>
+  <data name="Support_Volunteer_1" xml:space="preserve">
+    <value>You must be over 16 years old.</value>
+  </data>
+  <data name="Support_Volunteer_2" xml:space="preserve">
+    <value>Volunteer visits take place every day except Sunday.</value>
+  </data>
+  <data name="Support_Volunteer_3" xml:space="preserve">
+    <value>Volunteers walk dogs, play with cats and help clean the cages.</value>
+  </data>
+  <data name="Support_Volunteer_4" xml:space="preserve">
+    <value>Call us in advance so we can expect you.</value>
+  </data>
+  <data name="Support_ContactButton" xml:space="preserve">
+    <value>Contact the shelter</value>
+  </data>
+  <data name="Support_Kicker" xml:space="preserve">
+    <value>Ways to help</value>
+  </data>
+  <data name="Contact_Title" xml:space="preserve">
+    <value>Contact Us</value>
+  </data>
+  <data name="Contact_Lead" xml:space="preserve">
+    <value>We are always happy to answer your questions and welcome new visitors.</value>
+  </data>
+  <data name="Contact_Kicker" xml:space="preserve">
+    <value>Our details</value>
+  </data>
+  <data name="Contact_Address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Contact_AddressValue" xml:space="preserve">
+    <value>12 Friendship Street,&lt;br /&gt;Khmelnitskiy, Ukraine</value>
+  </data>
+  <data name="Contact_Hours" xml:space="preserve">
+    <value>Working hours</value>
+  </data>
+  <data name="Contact_HoursValue" xml:space="preserve">
+    <value>Monday - Saturday&lt;br /&gt;9:00 - 18:00</value>
+  </data>
+  <data name="Contact_Notice" xml:space="preserve">
+    <value>Before visiting the shelter, please &lt;strong&gt;call us in advance&lt;/strong&gt; - our staff will prepare the animals for introduction and meet you at the entrance.</value>
+  </data>
+  <data name="Error_Title" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Error_Heading" xml:space="preserve">
+    <value>An error occurred while processing your request.</value>
+  </data>
+  <data name="Error_RequestId" xml:space="preserve">
+    <value>Request ID:</value>
+  </data>
+  <data name="Privacy_Title" xml:space="preserve">
+    <value>Privacy Policy</value>
+  </data>
+  <data name="Privacy_Text" xml:space="preserve">
+    <value>We store only the data you provide during registration and when submitting applications, and we use it solely to process your requests.</value>
+  </data>
+  <data name="Val_Animal_Name_Required" xml:space="preserve">
+    <value>Please enter the animal's name.</value>
+  </data>
+  <data name="Val_Animal_Name_Length" xml:space="preserve">
+    <value>The name must be between 2 and 60 characters.</value>
+  </data>
+  <data name="Val_Animal_Breed_Length" xml:space="preserve">
+    <value>The breed must not be longer than 60 characters.</value>
+  </data>
+  <data name="Val_Animal_Species_Required" xml:space="preserve">
+    <value>Please select a species.</value>
+  </data>
+  <data name="Val_Animal_Age_Range" xml:space="preserve">
+    <value>The age must be between 0 and 600 months.</value>
+  </data>
+  <data name="Val_Animal_Gender_Required" xml:space="preserve">
+    <value>Please select the gender.</value>
+  </data>
+  <data name="Val_Animal_Gender_Regex" xml:space="preserve">
+    <value>The gender must be Male or Female.</value>
+  </data>
+  <data name="Val_Animal_Health_Required" xml:space="preserve">
+    <value>Please select the health status.</value>
+  </data>
+  <data name="Val_Animal_Health_Length" xml:space="preserve">
+    <value>The health status must not be longer than 30 characters.</value>
+  </data>
+  <data name="Val_Animal_Status_Required" xml:space="preserve">
+    <value>Please select the status.</value>
+  </data>
+  <data name="Val_Animal_Status_Regex" xml:space="preserve">
+    <value>The status must be Available, Reserved or Adopted.</value>
+  </data>
+  <data name="Val_Animal_Description_Required" xml:space="preserve">
+    <value>Please add a short description of the animal.</value>
+  </data>
+  <data name="Val_Animal_Description_Length" xml:space="preserve">
+    <value>The description must be between 10 and 1000 characters.</value>
+  </data>
+  <data name="Val_Animal_NameUk_Required" xml:space="preserve">
+    <value>Please enter the animal's name in Ukrainian.</value>
+  </data>
+  <data name="Val_Animal_NameEn_Required" xml:space="preserve">
+    <value>Please enter the animal's name in English.</value>
+  </data>
+  <data name="Val_Animal_DescriptionUk_Required" xml:space="preserve">
+    <value>Please add a short description in Ukrainian.</value>
+  </data>
+  <data name="Val_Animal_DescriptionEn_Required" xml:space="preserve">
+    <value>Please add a short description in English.</value>
+  </data>
+  <data name="Val_Animal_PhotoUrl_Length" xml:space="preserve">
+    <value>The photo URL must not be longer than 300 characters.</value>
+  </data>
+  <data name="Val_Photo_Extension" xml:space="preserve">
+    <value>Only JPG, JPEG and PNG files are allowed.</value>
+  </data>
+  <data name="Val_Photo_Size" xml:space="preserve">
+    <value>The photo must not be larger than 2 MB.</value>
+  </data>
+  <data name="Val_Species_NameUk_Required" xml:space="preserve">
+    <value>Please enter the Ukrainian name of the species.</value>
+  </data>
+  <data name="Val_Species_NameEn_Required" xml:space="preserve">
+    <value>Please enter the English name of the species.</value>
+  </data>
+  <data name="Val_Species_Name_Length" xml:space="preserve">
+    <value>The species name must be between 2 and 50 characters.</value>
+  </data>
+  <data name="Val_Species_Name_Regex" xml:space="preserve">
+    <value>The species name may contain only letters, spaces, dashes and apostrophes (no digits or special characters).</value>
+  </data>
+  <data name="Val_Req_Type_Required" xml:space="preserve">
+    <value>Please select the request type.</value>
+  </data>
+  <data name="Val_Req_Type_Regex" xml:space="preserve">
+    <value>The request type must be Adoption or Visit.</value>
+  </data>
+  <data name="Val_Req_Phone_Required" xml:space="preserve">
+    <value>Please enter a contact phone number.</value>
+  </data>
+  <data name="Val_Req_Phone_Invalid" xml:space="preserve">
+    <value>Please enter a valid phone number.</value>
+  </data>
+  <data name="Val_Req_Phone_Length" xml:space="preserve">
+    <value>The phone number must be between 7 and 30 characters.</value>
+  </data>
+  <data name="Val_Req_Housing_Required" xml:space="preserve">
+    <value>Please select your living conditions.</value>
+  </data>
+  <data name="Val_Req_Housing_Regex" xml:space="preserve">
+    <value>The housing type must be Apartment or House.</value>
+  </data>
+  <data name="Val_Req_Date_Required" xml:space="preserve">
+    <value>Please choose a preferred visit date.</value>
+  </data>
+  <data name="Val_Req_Date_Future" xml:space="preserve">
+    <value>The visit date cannot be in the past.</value>
+  </data>
+  <data name="Val_Req_Comment_Length" xml:space="preserve">
+    <value>The comment must not be longer than 500 characters.</value>
+  </data>
+  <data name="Val_Req_ManagerComment_Length" xml:space="preserve">
+    <value>The manager comment must not be longer than 500 characters.</value>
+  </data>
+  <data name="Val_Acc_FirstName_Required" xml:space="preserve">
+    <value>Please enter your first name.</value>
+  </data>
+  <data name="Val_Acc_LastName_Required" xml:space="preserve">
+    <value>Please enter your last name.</value>
+  </data>
+  <data name="Val_Acc_Name_Length" xml:space="preserve">
+    <value>This field must be between 2 and 50 characters.</value>
+  </data>
+  <data name="Val_Acc_Name_Regex" xml:space="preserve">
+    <value>Only letters, spaces, dashes and apostrophes are allowed.</value>
+  </data>
+  <data name="Val_Acc_Email_Required" xml:space="preserve">
+    <value>Please enter your email address.</value>
+  </data>
+  <data name="Val_Acc_Email_Invalid" xml:space="preserve">
+    <value>Please enter a valid email address.</value>
+  </data>
+  <data name="Val_Acc_Phone_Invalid" xml:space="preserve">
+    <value>Please enter a valid phone number.</value>
+  </data>
+  <data name="Val_Acc_Password_Required" xml:space="preserve">
+    <value>Please enter a password.</value>
+  </data>
+  <data name="Val_Acc_Password_Length" xml:space="preserve">
+    <value>The password must be at least 8 characters long.</value>
+  </data>
+  <data name="Val_Acc_Confirm_Required" xml:space="preserve">
+    <value>Please confirm your password.</value>
+  </data>
+  <data name="Val_Acc_Confirm_Compare" xml:space="preserve">
+    <value>The password and its confirmation do not match.</value>
+  </data>
+  <data name="Req_Manage_ApprovedMsg" xml:space="preserve">
+    <value>The application has been approved.</value>
+  </data>
+  <data name="Req_Manage_RejectedMsg" xml:space="preserve">
+    <value>The application has been rejected.</value>
+  </data>
+  <data name="Val_Binding_Required" xml:space="preserve">
+    <value>This field is required.</value>
+  </data>
+  <data name="Val_Binding_Invalid" xml:space="preserve">
+    <value>The entered value has an invalid format.</value>
+  </data>
+</root>

@@ -1,68 +1,72 @@
 @model IEnumerable<AnimalSanctuary.Models.Species>
 @{
-    ViewData["Title"] = "Species Directory";
+    ViewData["Title"] = L["Species_Title"].Value;
     bool isStaff = User.IsInRole("Manager") || User.IsInRole("Administrator");
     var counts = (Dictionary<int, int>)ViewBag.AnimalCounts;
 }
 
-<div class="page-head">
-    <div class="page-icon"><i class="bi bi-tags"></i></div>
-    <div>
-        <h1>Species Directory</h1>
-        <p class="page-subtitle">Species are used to group animals in the catalog and in the filters</p>
-    </div>
-    <div class="page-actions">
-        @if (isStaff)
-        {
-            <a asp-action="Create" class="btn btn-taupe"><i class="bi bi-plus-circle me-1"></i> Add New Species</a>
-        }
-    </div>
-</div>
-
-<div class="panel p-0">
-    <div class="table-responsive">
-        <table class="table table-modern align-middle">
-            <thead>
-                <tr>
-                    <th>Species name</th>
-                    <th>Animals in catalog</th>
-                    @if (isStaff)
-                    {
-                        <th class="text-end">Actions</th>
-                    }
-                </tr>
-            </thead>
-            <tbody>
-            @foreach (var item in Model)
+<div class="container pb-5">
+    <div class="page-head">
+        <div class="page-icon"><i class="bi bi-tags"></i></div>
+        <div>
+            <h1>@L["Species_Title"]</h1>
+            <p class="page-subtitle">@L["Species_Subtitle"]</p>
+        </div>
+        <div class="page-actions">
+            @if (isStaff)
             {
-                counts.TryGetValue(item.Id, out int animalCount);
-                <tr>
-                    <td>
-                        <i class="bi bi-tag me-2 text-taupe"></i><span class="fw-bold">@item.Name</span>
-                    </td>
-                    <td>
-                        <a asp-controller="Home" asp-action="Index" asp-route-speciesFilter="@item.Id" asp-fragment="catalog"
-                           class="text-decoration-none">
-                            @animalCount animal(s) <i class="bi bi-box-arrow-up-right small ms-1"></i>
-                        </a>
-                    </td>
-                    @if (isStaff)
-                    {
-                        <td class="text-end text-nowrap">
-                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-ghost btn-sm" title="Details">
-                                <i class="bi bi-eye"></i>
-                            </a>
-                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-ghost btn-sm" title="Edit">
-                                <i class="bi bi-pencil"></i>
-                            </a>
-                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-soft-danger btn-sm" title="Delete">
-                                <i class="bi bi-trash"></i>
+                <a asp-action="Create" class="btn btn-taupe"><i class="bi bi-plus-circle me-1"></i> @L["Species_Add"]</a>
+            }
+        </div>
+    </div>
+
+    <div class="panel p-0">
+        <div class="table-responsive">
+            <table class="table table-modern align-middle">
+                <thead>
+                    <tr>
+                        <th>@L["Species_NameUk"]</th>
+                        <th>@L["Species_NameEn"]</th>
+                        <th>@L["Species_AnimalsInCatalog"]</th>
+                        @if (isStaff)
+                        {
+                            <th class="text-end">@L["Common_Actions"]</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model)
+                {
+                    counts.TryGetValue(item.Id, out int animalCount);
+                    <tr>
+                        <td>
+                            <i class="bi bi-tag me-2 text-taupe"></i><span class="fw-bold">@item.NameUk</span>
+                        </td>
+                        <td class="text-muted">@item.NameEn</td>
+                        <td>
+                            <a asp-controller="Home" asp-action="Index" asp-route-speciesFilter="@item.Id" asp-fragment="catalog"
+                               class="text-decoration-none">
+                                @(string.Format(L["Species_AnimalsCount"].Value, animalCount)) <i class="bi bi-box-arrow-up-right small ms-1"></i>
                             </a>
                         </td>
-                    }
-                </tr>
-            }
-            </tbody>
-        </table>
+                        @if (isStaff)
+                        {
+                            <td class="text-end text-nowrap">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-ghost btn-sm" title="@L["Common_Details"]">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-ghost btn-sm" title="@L["Common_Edit"]">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-soft-danger btn-sm" title="@L["Common_Delete"]">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        }
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>

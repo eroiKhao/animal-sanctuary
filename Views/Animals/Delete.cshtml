@@ -1,49 +1,54 @@
 @model AnimalSanctuary.Models.Animal
 @{
-    ViewData["Title"] = "Delete " + Model.Name;
+    ViewData["Title"] = string.Format(L["Animals_Delete_Title"].Value, Model.LocalizedName);
     var badgeClass = Model.Status == "Available" ? "badge-available"
                    : Model.Status == "Reserved" ? "badge-reserved"
                    : "badge-adopted";
+    var statusText = Model.Status == "Available" ? L["Status_Available"].Value
+                   : Model.Status == "Reserved" ? L["Status_Reserved"].Value
+                   : L["Status_Adopted"].Value;
 }
 
-<div class="page-head">
-    <div class="page-icon"><i class="bi bi-trash"></i></div>
-    <div>
-        <h1>Delete "@Model.Name"</h1>
-        <p class="page-subtitle">Are you sure you want to remove this animal from the catalog?</p>
+<div class="container pb-5">
+    <div class="page-head">
+        <div class="page-icon"><i class="bi bi-trash"></i></div>
+        <div>
+            <h1>@(string.Format(L["Animals_Delete_Title"].Value, Model.LocalizedName))</h1>
+            <p class="page-subtitle">@L["Animals_Delete_Subtitle"]</p>
+        </div>
+        <div class="page-actions">
+            <a asp-action="Index" class="btn btn-ghost"><i class="bi bi-arrow-left me-1"></i> @L["Common_BackToList"]</a>
+        </div>
     </div>
-    <div class="page-actions">
-        <a asp-action="Index" class="btn btn-ghost"><i class="bi bi-arrow-left me-1"></i> Back to List</a>
-    </div>
-</div>
 
-<div class="row">
-    <div class="col-lg-7">
-        <div class="panel">
-            <div class="alert alert-danger d-flex align-items-center gap-2">
-                <i class="bi bi-exclamation-triangle"></i> This action cannot be undone.
-            </div>
-
-            <dl class="row details-dl mb-4">
-                <dt class="col-sm-4">Name</dt>
-                <dd class="col-sm-8">@Model.Name</dd>
-                <dt class="col-sm-4">Species</dt>
-                <dd class="col-sm-8">@Model.Species?.Name</dd>
-                <dt class="col-sm-4">Breed</dt>
-                <dd class="col-sm-8">@(string.IsNullOrEmpty(Model.Breed) ? "-" : Model.Breed)</dd>
-                <dt class="col-sm-4">Age</dt>
-                <dd class="col-sm-8">@Model.AgeYears yr. (@Model.AgeMonths mo.)</dd>
-                <dt class="col-sm-4">Status</dt>
-                <dd class="col-sm-8"><span class="badge badge-soft @badgeClass">@Model.Status</span></dd>
-            </dl>
-
-            <form asp-action="Delete">
-                <input type="hidden" asp-for="Id" />
-                <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-soft-danger px-4"><i class="bi bi-trash me-1"></i> Delete</button>
-                    <a asp-action="Index" class="btn btn-ghost">Cancel</a>
+    <div class="row">
+        <div class="col-lg-7">
+            <div class="panel">
+                <div class="alert alert-danger d-flex align-items-center gap-2">
+                    <i class="bi bi-exclamation-triangle"></i> @L["Common_CannotUndo"]
                 </div>
-            </form>
+
+                <dl class="row details-dl mb-4">
+                    <dt class="col-sm-4">@L["Animal_Name"]</dt>
+                    <dd class="col-sm-8">@Model.LocalizedName</dd>
+                    <dt class="col-sm-4">@L["Animal_Species"]</dt>
+                    <dd class="col-sm-8">@Model.Species?.LocalizedName</dd>
+                    <dt class="col-sm-4">@L["Animal_Breed"]</dt>
+                    <dd class="col-sm-8">@(string.IsNullOrEmpty(Model.LocalizedBreed) ? L["Common_None"].Value : Model.LocalizedBreed)</dd>
+                    <dt class="col-sm-4">@L["Animal_Age"]</dt>
+                    <dd class="col-sm-8">@Model.AgeYears @L["Common_Years"] (@Model.AgeMonths @L["Common_Months"])</dd>
+                    <dt class="col-sm-4">@L["Animal_Status"]</dt>
+                    <dd class="col-sm-8"><span class="badge badge-soft @badgeClass">@statusText</span></dd>
+                </dl>
+
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-soft-danger px-4"><i class="bi bi-trash me-1"></i> @L["Common_Delete"]</button>
+                        <a asp-action="Index" class="btn btn-ghost">@L["Common_Cancel"]</a>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </div>

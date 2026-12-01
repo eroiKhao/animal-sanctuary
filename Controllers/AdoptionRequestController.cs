@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace AnimalSanctuary.Controllers
 {
@@ -10,14 +11,16 @@ namespace AnimalSanctuary.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly IStringLocalizer<SharedResource> _localizer;
 
         public AdoptionRequestsController(ApplicationDbContext context,
-            UserManager<ApplicationUser> userManager)
+            UserManager<ApplicationUser> userManager,
+            IStringLocalizer<SharedResource> localizer)
         {
             _context = context;
             _userManager = userManager;
+            _localizer = localizer;
         }
-
 
         [Authorize]
         [HttpGet]
@@ -34,8 +37,7 @@ namespace AnimalSanctuary.Controllers
 
             if (animal.Status != "Available")
             {
-                TempData["RequestError"] =
-                    $"Sorry, applications for {animal.Name} are closed - the animal is already {animal.Status.ToLower()}.";
+                TempData["RequestError"] = ClosedMessage(animal);
                 return RedirectToAction("Details", "Animals", new { id = animalId });
             }
 
@@ -43,7 +45,8 @@ namespace AnimalSanctuary.Controllers
             var model = new AdoptionRequest
             {
                 AnimalId = animal.Id,
-                PhoneNumber = user?.PhoneNumber ?? string.Empty
+                PhoneNumber = user?.PhoneNumber ?? string.Empty,
+                PreferredVisitDate = DateTime.Today.AddDays(1)
             };
 
             ViewBag.Animal = animal;
@@ -55,7 +58,9 @@ namespace AnimalSanctuary.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(AdoptionRequest model)
         {
-            var animal = await _context.Animals.FindAsync(model.AnimalId);
+            var animal = await _context.Animals
+                .Include(a => a.Species)
+                .FirstOrDefaultAsync(a => a.Id == model.AnimalId);
 
             if (animal == null)
             {
@@ -64,18 +69,16 @@ namespace AnimalSanctuary.Controllers
 
             if (animal.Status != "Available")
             {
-                TempData["RequestError"] =
-                    $"Sorry, applications for {animal.Name} are closed - the animal is already {animal.Status.ToLower()}.";
+                TempData["RequestError"] = ClosedMessage(animal);
                 return RedirectToAction("Details", "Animals", new { id = animal.Id });
             }
 
             ModelState.Remove("UserId");
+            ModelState.Remove("Status");
 
             if (!ModelState.IsValid)
             {
-                ViewBag.Animal = await _context.Animals
-                    .Include(a => a.Species)
-                    .FirstAsync(a => a.Id == model.AnimalId);
+                ViewBag.Animal = animal;
                 return View(model);
             }
 
@@ -87,11 +90,10 @@ namespace AnimalSanctuary.Controllers
             await _context.SaveChangesAsync();
 
             TempData["RequestSuccess"] =
-                $"Your application for {animal.Name} has been submitted! Our manager will contact you soon.";
+                string.Format(_localizer["Req_Success"].Value, animal.LocalizedName);
 
             return RedirectToAction(nameof(MyApplications));
         }
-
 
         [Authorize]
         public async Task<IActionResult> MyApplications()
@@ -99,7 +101,7 @@ namespace AnimalSanctuary.Controllers
             var userId = _userManager.GetUserId(User);
 
             var requests = await _context.AdoptionRequests
-                .Include(r => r.Animal)
+                .Include(r => r.Animal).ThenInclude(a => a!.Species)
                 .Where(r => r.UserId == userId)
                 .OrderByDescending(r => r.CreatedAt)
                 .ToListAsync();
@@ -108,14 +110,13 @@ namespace AnimalSanctuary.Controllers
             return View(requests);
         }
 
-
         [Authorize(Roles = "Manager,Administrator")]
         public async Task<IActionResult> Manage(string statusFilter)
         {
             ViewData["StatusFilter"] = statusFilter;
 
             var requests = _context.AdoptionRequests
-                .Include(r => r.Animal)
+                .Include(r => r.Animal).ThenInclude(a => a!.Species)
                 .Include(r => r.User)
                 .AsQueryable();
 
@@ -129,7 +130,6 @@ namespace AnimalSanctuary.Controllers
 
             return View(await requests.OrderByDescending(r => r.CreatedAt).ToListAsync());
         }
-
 
         [Authorize(Roles = "Manager,Administrator")]
         [HttpPost]
@@ -150,6 +150,12 @@ namespace AnimalSanctuary.Controllers
                 return BadRequest();
             }
 
+            if (!string.IsNullOrWhiteSpace(managerComment) && managerComment.Length > 500)
+            {
+                TempData["RequestError"] = _localizer["Val_Req_ManagerComment_Length"].Value;
+                return RedirectToAction(nameof(Manage));
+            }
+
             request.Status = decision;
             request.ManagerComment = string.IsNullOrWhiteSpace(managerComment)
                 ? request.ManagerComment
@@ -163,7 +169,23 @@ namespace AnimalSanctuary.Controllers
 
             await _context.SaveChangesAsync();
 
+            TempData["RequestSuccess"] = decision == "Approved"
+                ? _localizer["Req_Manage_ApprovedMsg"].Value
+                : _localizer["Req_Manage_RejectedMsg"].Value;
+
             return RedirectToAction(nameof(Manage));
+        }
+
+        private string ClosedMessage(Animal animal)
+        {
+            var statusText = animal.Status switch
+            {
+                "Reserved" => _localizer["Status_Reserved"].Value,
+                "Adopted" => _localizer["Status_Adopted"].Value,
+                _ => _localizer["Status_Available"].Value
+            };
+
+            return string.Format(_localizer["Req_Closed"].Value, animal.LocalizedName, statusText);
         }
     }
 }

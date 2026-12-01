@@ -1,60 +1,77 @@
 @model AnimalSanctuary.Controllers.RegisterViewModel
 @{
-    ViewData["Title"] = "Register";
+    ViewData["Title"] = L["Nav_Register"].Value;
 }
 
-<div class="auth-wrap">
-    <div class="auth-card">
-        <div class="auth-icon"><i class="bi bi-person-plus"></i></div>
-        <h1 class="h4 mb-1">Create your account</h1>
-        <p class="text-muted small mb-4">Join our shelter community - it takes less than a minute.</p>
+<div class="container">
+    <div class="auth-wrap">
+        <div class="auth-card">
+            <div class="auth-icon"><i class="bi bi-person-plus"></i></div>
+            <h1 class="h4 mb-1">@L["Register_Title"]</h1>
+            <p class="text-muted small mb-4">@L["Register_Subtitle"]</p>
 
-        <form asp-action="Register">
-            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <form asp-action="Register">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
-            <div class="row">
-                <div class="col-6 mb-3">
-                    <label asp-for="FirstName" class="form-label">First name</label>
-                    <input asp-for="FirstName" class="form-control" />
-                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                <div class="row">
+                    <div class="col-sm-6 mb-3">
+                        <label asp-for="FirstName" class="form-label"></label>
+                        <input asp-for="FirstName" class="form-control" autocomplete="given-name" />
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+                    <div class="col-sm-6 mb-3">
+                        <label asp-for="LastName" class="form-label"></label>
+                        <input asp-for="LastName" class="form-control" autocomplete="family-name" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
                 </div>
-                <div class="col-6 mb-3">
-                    <label asp-for="LastName" class="form-label">Last name</label>
-                    <input asp-for="LastName" class="form-control" />
-                    <span asp-validation-for="LastName" class="text-danger"></span>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="username" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
                 </div>
-            </div>
 
-            <div class="mb-3">
-                <label asp-for="Email" class="form-label"></label>
-                <input asp-for="Email" class="form-control" autocomplete="username" />
-                <span asp-validation-for="Email" class="text-danger"></span>
-            </div>
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" placeholder="+380..." autocomplete="tel" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
 
-            <div class="mb-3">
-                <label asp-for="PhoneNumber" class="form-label">Phone number</label>
-                <input asp-for="PhoneNumber" class="form-control" placeholder="+380..." />
-                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
-            </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <div class="password-field">
+                        <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                        <button type="button" class="password-toggle" data-password-toggle
+                                aria-label="@L["Acc_ShowPassword"]" title="@L["Acc_ShowPassword"]">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                    <div class="form-hint">@L["Val_Acc_Password_Length"]</div>
+                </div>
 
-            <div class="mb-3">
-                <label asp-for="Password" class="form-label"></label>
-                <input asp-for="Password" class="form-control" autocomplete="new-password" />
-                <span asp-validation-for="Password" class="text-danger"></span>
-            </div>
+                <div class="mb-4">
+                    <label asp-for="ConfirmPassword" class="form-label"></label>
+                    <div class="password-field">
+                        <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                        <button type="button" class="password-toggle" data-password-toggle
+                                aria-label="@L["Acc_ShowPassword"]" title="@L["Acc_ShowPassword"]">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
 
-            <div class="mb-4">
-                <label asp-for="ConfirmPassword" class="form-label"></label>
-                <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
-                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
-            </div>
+                <button type="submit" class="btn btn-taupe w-100 py-2">
+                    <i class="bi bi-person-plus me-1"></i> @L["Nav_Register"]
+                </button>
+            </form>
 
-            <button type="submit" class="btn btn-taupe w-100 py-2"><i class="bi bi-person-plus me-1"></i> Register</button>
-        </form>
-
-        <p class="text-muted small mt-4 mb-0 text-center">
-            Already have an account? <a asp-action="Login">Sign in here</a>
-        </p>
+            <p class="text-muted small mt-4 mb-0 text-center">
+                @L["Register_HasAccount"] <a asp-action="Login">@L["Register_SignIn"]</a>
+            </p>
+        </div>
     </div>
 </div>
 
